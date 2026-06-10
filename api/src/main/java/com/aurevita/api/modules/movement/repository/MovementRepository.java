@@ -1,0 +1,15 @@
+package com.aurevita.api.modules.movement.repository;
+
+import com.aurevita.api.modules.movement.entity.Movement;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface MovementRepository extends JpaRepository<Movement, Long>,
+        JpaSpecificationExecutor<Movement> {
+
+    List<Movement> findByIdProduct(Long idProduct);
+}

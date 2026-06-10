@@ -1,0 +1,28 @@
+# Build
+api/target/
+*.jar.original
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# Logs e debug
+*.log
+debug-*.log
+.cursor/
+
+# Secrets — nunca commitar
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven wrapper jar (baixado automaticamente)
+api/.mvn/wrapper/maven-wrapper.jar
