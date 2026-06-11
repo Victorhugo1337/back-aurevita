@@ -19,15 +19,15 @@ public class InvoiceConfig extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long idBranch;
+    @Column(nullable = false)
+    private Integer volume;
 
-    @Column(columnDefinition = "NVARCHAR(MAX)")
-    private String settings;
+    @Column(nullable = false)
+    private Integer netWeight;
 
-    private String companyName;
-    private String cnpj;
-    private String address;
-    private String serie;
-    private Integer nextNumber;
-    private String environment;
+    @Column(nullable = false)
+    private Integer grossWeight;
+
+    @Column(nullable = false)
+    private Integer quantity;
 }

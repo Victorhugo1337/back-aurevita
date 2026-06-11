@@ -19,13 +19,38 @@ public class Director extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long idUser;
-    private Long idSeniorDirector;
-
     @Column(nullable = false)
     private String name;
 
-    private String cpf;
+    @Column(nullable = false, length = 20)
+    private String document;
+
     private String phone;
-    private String email;
+
+    @Column(nullable = false, length = 200)
+    private String address;
+
+    @Column(nullable = false, length = 20)
+    private String number;
+
+    @Column(nullable = false, length = 120)
+    private String district;
+
+    @Column(nullable = false, length = 12)
+    private String zipCode;
+
+    @Column(nullable = false, length = 120)
+    private String city;
+
+    @Column(nullable = false, length = 2)
+    private String state;
+
+    private String complement;
+    private String ie;
+
+    @Column(nullable = false)
+    private Long idSeniorDirector;
+
+    @Builder.Default
+    private Boolean automaticRepass = false;
 }

@@ -1,6 +1,7 @@
 package com.aurevita.api.modules.distributor.service;
 
 import com.aurevita.api.common.exception.ResourceNotFoundException;
+import com.aurevita.api.modules.admin.support.HierarchyAddressDefaults;
 import com.aurevita.api.modules.distributor.dto.DistributorRequest;
 import com.aurevita.api.modules.distributor.dto.DistributorResponse;
 import com.aurevita.api.modules.distributor.entity.Distributor;
@@ -53,17 +54,41 @@ public class DistributorService {
     }
 
     private void fromRequest(DistributorRequest req, Distributor e) {
-        e.setIdUser(req.getIdUser()); e.setIdDirector(req.getIdDirector());
-        e.setIdBranch(req.getIdBranch()); e.setName(req.getName());
-        e.setCpf(req.getCpf()); e.setCnpj(req.getCnpj());
-        e.setPhone(req.getPhone()); e.setEmail(req.getEmail()); e.setRegion(req.getRegion());
+        e.setIdDirector(req.getIdDirector());
+        e.setIdBranch(req.getIdBranch());
+        e.setName(req.getName());
+        e.setDocument(req.getDocument());
+        e.setPhone(req.getPhone());
+        e.setAddress(HierarchyAddressDefaults.address(req.getAddress()));
+        e.setNumber(HierarchyAddressDefaults.number(req.getNumber()));
+        e.setDistrict(HierarchyAddressDefaults.district(req.getDistrict()));
+        e.setZipCode(HierarchyAddressDefaults.zipCode(req.getZipCode()));
+        e.setCity(HierarchyAddressDefaults.city(req.getCity()));
+        e.setState(HierarchyAddressDefaults.state(req.getState()));
+        e.setComplement(req.getComplement());
+        e.setIe(req.getIe());
+        if (req.getAutomaticRepass() != null) {
+            e.setAutomaticRepass(req.getAutomaticRepass());
+        }
     }
 
     private DistributorResponse toResponse(Distributor e) {
         return DistributorResponse.builder()
-                .id(e.getId()).idUser(e.getIdUser()).idDirector(e.getIdDirector())
-                .idBranch(e.getIdBranch()).name(e.getName()).cpf(e.getCpf()).cnpj(e.getCnpj())
-                .phone(e.getPhone()).email(e.getEmail()).region(e.getRegion())
+                .id(e.getId())
+                .idDirector(e.getIdDirector())
+                .idBranch(e.getIdBranch())
+                .name(e.getName())
+                .document(e.getDocument())
+                .phone(e.getPhone())
+                .address(e.getAddress())
+                .number(e.getNumber())
+                .district(e.getDistrict())
+                .zipCode(e.getZipCode())
+                .city(e.getCity())
+                .state(e.getState())
+                .complement(e.getComplement())
+                .ie(e.getIe())
+                .automaticRepass(e.getAutomaticRepass())
                 .build();
     }
 

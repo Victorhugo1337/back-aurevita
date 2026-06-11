@@ -25,7 +25,7 @@ public class UserController {
     private final UserService service;
 
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SENIOR')")
     @Operation(summary = "Listar usuários")
     public ApiResponse<PageResponse<UserResponse>> findAll(
             @RequestParam(defaultValue = "0") int page,
@@ -41,14 +41,14 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SENIOR')")
     @Operation(summary = "Criar usuário")
     public ApiResponse<UserResponse> create(@Valid @RequestBody UserRequest request) {
         return ApiResponse.ok(service.create(request), "Usuário criado com sucesso");
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SENIOR')")
     @Operation(summary = "Atualizar usuário")
     public ApiResponse<UserResponse> update(@PathVariable Long id,
                                             @Valid @RequestBody UserRequest request) {
@@ -57,7 +57,7 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SENIOR')")
     @Operation(summary = "Remover usuário (soft delete)")
     public void delete(@PathVariable Long id) {
         service.delete(id);

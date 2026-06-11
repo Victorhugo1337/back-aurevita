@@ -128,10 +128,16 @@ Resposta (envelope padrão):
     "email": "admin@aurevita.com",
     "name": "Admin Victor",
     "role": "ADMIN",
+    "idSeniorDirector": null,
+    "idDirector": null,
+    "idDistributor": null,
+    "idRepresentant": null,
     "expiresIn": 7200
   }
 }
 ```
+
+**Perfil autenticado:** `GET /auth/me` retorna os mesmos IDs hierárquicos (use no checkout e filtros automáticos).
 
 Demais rotas exigem:
 
@@ -149,13 +155,49 @@ Authorization: Bearer <token>
 
 | Módulo | Base | Observação |
 |--------|------|------------|
-| Auth | `POST /auth/login` | Público |
-| Produtos | `GET /products` | Listagem paginada |
-| Pedidos | `POST /orders/search` | Filtros no **body** (não na URL) |
-| Pedidos | `POST /orders` | Cria via `sp_create_order` + header `Idempotency-Key` |
+| Auth | `POST /auth/login`, `GET /auth/me` | Perfil + IDs hierárquicos |
+| Dashboard | `GET /dashboard/summary` | Escopo automático por role |
+| Produtos | `GET /products?category=&search=&page=&size=` | Filtros server-side |
+| Produtos | `GET /products/categories` | Slug → label |
+| Produtos | `POST/PUT/DELETE /products` | **ADMIN** |
+| Pedidos | `POST /orders/search` | Escopo automático por JWT |
+| Pedidos | `GET /orders/{id}` | Com itens; 403 fora do escopo |
+| Pedidos | `POST /orders` | `Idempotency-Key` + `typeApprove: AUTO` |
+| Admin | `GET /admin/network-summary` | Contagens rede B2B (**ADMIN**) |
 | Filiais | `GET /branches` | |
 | Hierarquia | `/senior-directors`, `/directors`, `/distributors`, `/representants` | |
 | Movimentos | `GET /movements` | Estoque |
+
+### Escopo por role (segurança no back-end)
+
+| Role | Vê pedidos de… |
+|------|----------------|
+| ADMIN | Todos |
+| SENIOR | `idSeniorDirector` do usuário |
+| DIRECTOR | `idDirector` do usuário |
+| DISTRIBUTOR | `idDistributor` do usuário |
+| REPRESENTANT | `idRepresentant` do usuário |
+
+### Checkout (`POST /orders`)
+
+Header obrigatório: `Idempotency-Key: <uuid>`
+
+```json
+{
+  "typeApprove": "AUTO",
+  "items": [{ "idProduct": 1, "quantity": 2, "idPrice": 5 }]
+}
+```
+
+IDs de filial/representante/distribuidor são **preenchidos automaticamente** a partir do JWT quando omitidos.
+
+### Credenciais de demo
+
+| Perfil | E-mail | Senha | Painel front |
+|--------|--------|-------|--------------|
+| ADMIN | `admin@aurevita.com` | `123@Mudar` | `/admin` |
+| DISTRIBUTOR | `dist.capital@aurevita.com` | `123@Mudar` | `/app` |
+| REPRESENTANT | `rep.joao@aurevita.com` | `123@Mudar` | `/app` |
 
 Documentação completa no Swagger após subir a API.
 
@@ -180,7 +222,7 @@ type ApiResponse<T> = {
 };
 ```
 
-CORS liberado para `http://localhost:*` e `http://127.0.0.1:*`.
+CORS liberado para `http://localhost:*`, `http://127.0.0.1:*` e `https://*.vercel.app`.
 
 ---
 
@@ -219,10 +261,12 @@ git push -u origin main
 
 ## Roadmap / melhorias pendentes
 
-- [ ] Endpoint de clientes (`GET /customers` ou reutilizar hierarquia)
+- [x] Escopo de dados por papel
+- [x] `GET /auth/me` e dashboard
+- [x] Filtros de produtos server-side
+- [ ] `GET /orders/{id}/history` (histórico do trigger)
 - [ ] BCrypt ou política de senha em produção
 - [ ] Refresh token JWT
-- [ ] Escopo de dados por papel (SENIOR, DIRECTOR, etc.)
 - [ ] Testes com banco em memória / Testcontainers
 - [ ] CI (GitHub Actions)
 

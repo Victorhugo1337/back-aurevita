@@ -1,6 +1,7 @@
 package com.aurevita.api.modules.representant.service;
 
 import com.aurevita.api.common.exception.ResourceNotFoundException;
+import com.aurevita.api.modules.admin.support.HierarchyAddressDefaults;
 import com.aurevita.api.modules.representant.dto.RepresentantRequest;
 import com.aurevita.api.modules.representant.dto.RepresentantResponse;
 import com.aurevita.api.modules.representant.entity.Representant;
@@ -53,15 +54,35 @@ public class RepresentantService {
     }
 
     private void fromRequest(RepresentantRequest req, Representant e) {
-        e.setIdUser(req.getIdUser()); e.setIdDistributor(req.getIdDistributor());
-        e.setName(req.getName()); e.setCpf(req.getCpf());
-        e.setPhone(req.getPhone()); e.setEmail(req.getEmail());
+        e.setIdDistributor(req.getIdDistributor());
+        e.setName(req.getName());
+        e.setDocument(req.getDocument());
+        e.setPhone(req.getPhone());
+        e.setAddress(HierarchyAddressDefaults.address(req.getAddress()));
+        e.setNumber(HierarchyAddressDefaults.number(req.getNumber()));
+        e.setDistrict(HierarchyAddressDefaults.district(req.getDistrict()));
+        e.setZipCode(HierarchyAddressDefaults.zipCode(req.getZipCode()));
+        e.setCity(HierarchyAddressDefaults.city(req.getCity()));
+        e.setState(HierarchyAddressDefaults.state(req.getState()));
+        e.setComplement(req.getComplement());
+        e.setIe(req.getIe());
     }
 
     private RepresentantResponse toResponse(Representant e) {
         return RepresentantResponse.builder()
-                .id(e.getId()).idUser(e.getIdUser()).idDistributor(e.getIdDistributor())
-                .name(e.getName()).cpf(e.getCpf()).phone(e.getPhone()).email(e.getEmail())
+                .id(e.getId())
+                .idDistributor(e.getIdDistributor())
+                .name(e.getName())
+                .document(e.getDocument())
+                .phone(e.getPhone())
+                .address(e.getAddress())
+                .number(e.getNumber())
+                .district(e.getDistrict())
+                .zipCode(e.getZipCode())
+                .city(e.getCity())
+                .state(e.getState())
+                .complement(e.getComplement())
+                .ie(e.getIe())
                 .build();
     }
 

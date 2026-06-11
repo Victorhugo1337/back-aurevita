@@ -27,10 +27,10 @@ public class InvoiceConfigController {
         return ApiResponse.ok(service.findById(id));
     }
 
-    @GetMapping("/branch/{idBranch}")
-    @Operation(summary = "Buscar configuração por filial")
-    public ApiResponse<InvoiceConfigResponse> findByBranch(@PathVariable Long idBranch) {
-        return ApiResponse.ok(service.findByBranch(idBranch));
+    @GetMapping("/current")
+    @Operation(summary = "Buscar configuração ativa de nota fiscal")
+    public ApiResponse<InvoiceConfigResponse> findCurrent() {
+        return ApiResponse.ok(service.findFirst());
     }
 
     @PostMapping

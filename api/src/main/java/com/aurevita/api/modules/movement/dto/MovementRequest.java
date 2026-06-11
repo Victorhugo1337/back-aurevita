@@ -15,8 +15,12 @@ public class MovementRequest {
     @NotNull(message = "Produto é obrigatório")
     private Long idProduct;
 
-    private Long idOrder;
+    @NotNull(message = "Distribuidor é obrigatório")
+    private Long idDistributor;
 
+    private Long idRepresentant;
+
+    /** IN | OUT */
     @NotBlank(message = "Tipo é obrigatório")
     private String type;
 
@@ -24,6 +28,12 @@ public class MovementRequest {
     @Positive(message = "Quantidade deve ser positiva")
     private BigDecimal quantity;
 
+    @NotNull(message = "Preço é obrigatório")
+    @Positive(message = "Preço deve ser positivo")
+    private BigDecimal price;
+
+    @NotBlank(message = "Grupo é obrigatório")
     private String group;
-    private String observation;
+
+    private String description;
 }

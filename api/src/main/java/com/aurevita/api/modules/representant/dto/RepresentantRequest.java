@@ -11,9 +11,17 @@ public class RepresentantRequest {
     @NotBlank(message = "Nome é obrigatório")
     private String name;
 
-    private Long idUser;
+    @NotBlank(message = "Documento é obrigatório")
+    private String document;
+
     private Long idDistributor;
-    private String cpf;
     private String phone;
-    private String email;
+    private String address;
+    private String number;
+    private String district;
+    private String zipCode;
+    private String city;
+    private String state;
+    private String complement;
+    private String ie;
 }

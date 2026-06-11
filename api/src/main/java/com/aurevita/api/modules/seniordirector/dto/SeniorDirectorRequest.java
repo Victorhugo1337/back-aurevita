@@ -11,8 +11,16 @@ public class SeniorDirectorRequest {
     @NotBlank(message = "Nome é obrigatório")
     private String name;
 
-    private Long idUser;
-    private String cpf;
+    @NotBlank(message = "Documento é obrigatório")
+    private String document;
+
     private String phone;
-    private String email;
+    private String address;
+    private String number;
+    private String district;
+    private String zipCode;
+    private String city;
+    private String state;
+    private String complement;
+    private String ie;
 }

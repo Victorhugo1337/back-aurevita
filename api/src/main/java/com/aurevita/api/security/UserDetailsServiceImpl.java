@@ -18,6 +18,9 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado: " + email));
-        return new CustomUserDetails(user.getId(), user.getEmail(), user.getPassword(), user.getType());
+        return new CustomUserDetails(
+                user.getId(), user.getEmail(), user.getName(), user.getPassword(), user.getType(),
+                user.getIdSeniorDirector(), user.getIdDirector(),
+                user.getIdDistributor(), user.getIdRepresentant());
     }
 }

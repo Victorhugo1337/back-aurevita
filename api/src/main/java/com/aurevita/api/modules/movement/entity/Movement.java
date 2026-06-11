@@ -21,21 +21,30 @@ public class Movement extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    /** IN | OUT */
+    @Column(nullable = false, length = 5)
+    private String type;
+
+    @Column(nullable = false, precision = 18, scale = 3)
+    private BigDecimal quantity;
+
+    @Column(nullable = false, precision = 18, scale = 2)
+    private BigDecimal price;
+
     @Column(nullable = false)
     private Long idProduct;
 
-    private Long idOrder;
+    private Long idRepresentant;
 
-    /** ENTRADA | SAIDA | AJUSTE */
     @Column(nullable = false)
-    private String type;
+    private Long idDistributor;
 
-    @Column(nullable = false, precision = 10, scale = 3)
-    private BigDecimal quantity;
-
-    /** "group" é palavra reservada no SQL Server — escape com colchetes */
-    @Column(name = "[group]")
+    @Column(name = "[group]", nullable = false, length = 20)
     private String group;
 
-    private String observation;
+    @Column(nullable = false, length = 400)
+    private String description;
+
+    @Builder.Default
+    private Boolean manual = false;
 }

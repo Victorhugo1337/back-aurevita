@@ -1,6 +1,7 @@
 package com.aurevita.api.modules.director.service;
 
 import com.aurevita.api.common.exception.ResourceNotFoundException;
+import com.aurevita.api.modules.admin.support.HierarchyAddressDefaults;
 import com.aurevita.api.modules.director.dto.DirectorRequest;
 import com.aurevita.api.modules.director.dto.DirectorResponse;
 import com.aurevita.api.modules.director.entity.Director;
@@ -53,15 +54,39 @@ public class DirectorService {
     }
 
     private void fromRequest(DirectorRequest req, Director e) {
-        e.setIdUser(req.getIdUser()); e.setIdSeniorDirector(req.getIdSeniorDirector());
-        e.setName(req.getName()); e.setCpf(req.getCpf());
-        e.setPhone(req.getPhone()); e.setEmail(req.getEmail());
+        e.setIdSeniorDirector(req.getIdSeniorDirector());
+        e.setName(req.getName());
+        e.setDocument(req.getDocument());
+        e.setPhone(req.getPhone());
+        e.setAddress(HierarchyAddressDefaults.address(req.getAddress()));
+        e.setNumber(HierarchyAddressDefaults.number(req.getNumber()));
+        e.setDistrict(HierarchyAddressDefaults.district(req.getDistrict()));
+        e.setZipCode(HierarchyAddressDefaults.zipCode(req.getZipCode()));
+        e.setCity(HierarchyAddressDefaults.city(req.getCity()));
+        e.setState(HierarchyAddressDefaults.state(req.getState()));
+        e.setComplement(req.getComplement());
+        e.setIe(req.getIe());
+        if (req.getAutomaticRepass() != null) {
+            e.setAutomaticRepass(req.getAutomaticRepass());
+        }
     }
 
     private DirectorResponse toResponse(Director e) {
         return DirectorResponse.builder()
-                .id(e.getId()).idUser(e.getIdUser()).idSeniorDirector(e.getIdSeniorDirector())
-                .name(e.getName()).cpf(e.getCpf()).phone(e.getPhone()).email(e.getEmail())
+                .id(e.getId())
+                .idSeniorDirector(e.getIdSeniorDirector())
+                .name(e.getName())
+                .document(e.getDocument())
+                .phone(e.getPhone())
+                .address(e.getAddress())
+                .number(e.getNumber())
+                .district(e.getDistrict())
+                .zipCode(e.getZipCode())
+                .city(e.getCity())
+                .state(e.getState())
+                .complement(e.getComplement())
+                .ie(e.getIe())
+                .automaticRepass(e.getAutomaticRepass())
                 .build();
     }
 

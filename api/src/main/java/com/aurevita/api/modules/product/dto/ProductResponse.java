@@ -19,6 +19,8 @@ public class ProductResponse {
     private String unit;
     private Boolean active;
     private BigDecimal price;
+    private String priceLevel;
+    private String priceLevelLabel;
     private List<ProductPriceResponse> prices;
     private List<ProductImageResponse> images;
 }

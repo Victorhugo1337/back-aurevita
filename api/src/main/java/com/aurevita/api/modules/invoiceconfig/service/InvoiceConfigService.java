@@ -26,10 +26,11 @@ public class InvoiceConfigService {
         return mapper.toResponse(getOrThrow(id));
     }
 
-    public InvoiceConfigResponse findByBranch(Long idBranch) {
-        return repository.findByIdBranch(idBranch)
+    public InvoiceConfigResponse findFirst() {
+        return repository.findAll().stream()
+                .findFirst()
                 .map(mapper::toResponse)
-                .orElseThrow(() -> new ResourceNotFoundException("Configuração de nota para filial " + idBranch));
+                .orElseThrow(() -> new ResourceNotFoundException("Configuração de nota fiscal", 1L));
     }
 
     @Transactional

@@ -37,7 +37,7 @@ public class DirectorController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SENIOR')")
     public ApiResponse<DirectorResponse> create(@Valid @RequestBody DirectorRequest req) {
         return ApiResponse.ok(service.create(req));
     }
