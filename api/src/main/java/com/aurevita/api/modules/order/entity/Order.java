@@ -6,7 +6,6 @@ import lombok.*;
 import org.hibernate.annotations.SQLRestriction;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "[orders]")
@@ -27,18 +26,12 @@ public class Order extends BaseEntity {
     private Long idDistributor;
     private Long idDirector;
     private Long idSeniorDirector;
-    private Long idUser;
 
-    /**
-     * PENDING | APPROVED | REJECTED | SENT | DELIVERED | CANCELLED
-     */
+    /** 0=RASCUNHO 1=PENDENTE 2=APROVADO 3=REPROVADO 4=ENVIADO 5=ENTREGUE 6=CANCELADO */
     @Column(nullable = false)
-    private String status;
+    private Integer status;
 
-    /** Tipo de aprovação exigido */
     private String typeApprove;
-
-    /** Tipo de exigência do pedido */
     private String typeRequired;
 
     @Builder.Default
@@ -49,11 +42,4 @@ public class Order extends BaseEntity {
 
     @Column(precision = 12, scale = 2)
     private BigDecimal total;
-
-    private LocalDateTime pendingAt;
-    private LocalDateTime approvedAt;
-    private LocalDateTime rejectedAt;
-    private LocalDateTime sentAt;
-    private LocalDateTime deliveredAt;
-    private LocalDateTime cancelledAt;
 }

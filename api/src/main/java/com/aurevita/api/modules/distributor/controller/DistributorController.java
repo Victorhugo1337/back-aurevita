@@ -37,7 +37,7 @@ public class DistributorController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SENIOR')")
     public ApiResponse<DistributorResponse> create(@Valid @RequestBody DistributorRequest req) {
         return ApiResponse.ok(service.create(req));
     }

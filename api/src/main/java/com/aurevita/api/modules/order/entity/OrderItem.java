@@ -24,15 +24,15 @@ public class OrderItem extends BaseEntity {
     @Column(nullable = false)
     private Long idOrder;
 
-    @Column(nullable = false)
     private Long idProduct;
+    private Long idProductPrice;
 
-    @Column(nullable = false)
-    private Integer quantity;
+    @Column(nullable = false, precision = 18, scale = 3)
+    private BigDecimal quantity;
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
-    @Column(precision = 12, scale = 2)
-    private BigDecimal subtotal;
+    @Column(nullable = false, precision = 18, scale = 2)
+    private BigDecimal total;
 }

@@ -9,10 +9,9 @@ public class BranchResponse {
 
     private Long id;
     private String name;
-    private String address;
-    private String city;
+    private String code;
     private String state;
-    private String zipCode;
-    private String phone;
-    private String cnpj;
+    private String city;
+    private String region;
+    private Boolean active;
 }

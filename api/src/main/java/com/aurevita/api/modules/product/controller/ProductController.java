@@ -16,6 +16,9 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.List;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/products")
 @RequiredArgsConstructor
@@ -26,11 +29,27 @@ public class ProductController {
     private final ProductService service;
 
     @GetMapping
-    @Operation(summary = "Listar produtos")
+    @Operation(summary = "Listar produtos com filtros opcionais")
     public ApiResponse<PageResponse<ProductResponse>> findAll(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(PageResponse.from(service.findAll(PageRequest.of(page, size))));
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) Boolean active) {
+        return ApiResponse.ok(PageResponse.from(
+                service.findAll(PageRequest.of(page, size), category, search, active)));
+    }
+
+    @GetMapping("/categories")
+    @Operation(summary = "Lista categorias disponíveis (slug → label)")
+    public ApiResponse<Map<String, String>> categories() {
+        return ApiResponse.ok(service.categoryCatalog());
+    }
+
+    @GetMapping("/categories/list")
+    @Operation(summary = "Lista simples de nomes de categorias")
+    public ApiResponse<List<String>> categoryNames() {
+        return ApiResponse.ok(service.listCategories());
     }
 
     @GetMapping("/{id}")
@@ -82,6 +101,7 @@ public class ProductController {
 
     @PostMapping(value = "/{id}/images", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Upload de imagem do produto")
     public ApiResponse<ProductImageResponse> uploadImage(@PathVariable Long id,
                                                           @RequestPart("file") MultipartFile file) {
@@ -90,6 +110,7 @@ public class ProductController {
 
     @DeleteMapping("/images/{imageId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Remover imagem do produto")
     public void deleteImage(@PathVariable Long imageId) {
         service.deleteImage(imageId);

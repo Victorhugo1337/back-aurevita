@@ -8,10 +8,16 @@ import lombok.Getter;
 public class RepresentantResponse {
 
     private Long id;
-    private Long idUser;
     private Long idDistributor;
     private String name;
-    private String cpf;
+    private String document;
     private String phone;
-    private String email;
+    private String address;
+    private String number;
+    private String district;
+    private String zipCode;
+    private String city;
+    private String state;
+    private String complement;
+    private String ie;
 }

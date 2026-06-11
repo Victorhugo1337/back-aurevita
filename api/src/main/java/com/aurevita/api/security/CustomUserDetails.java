@@ -13,15 +13,27 @@ public class CustomUserDetails implements UserDetails {
 
     private final Long id;
     private final String email;
+    private final String name;
     private final String password;
     private final String type;
+    private final Long idSeniorDirector;
+    private final Long idDirector;
+    private final Long idDistributor;
+    private final Long idRepresentant;
     private final Collection<? extends GrantedAuthority> authorities;
 
-    public CustomUserDetails(Long id, String email, String password, String type) {
+    public CustomUserDetails(Long id, String email, String name, String password, String type,
+                             Long idSeniorDirector, Long idDirector,
+                             Long idDistributor, Long idRepresentant) {
         this.id = id;
         this.email = email;
+        this.name = name;
         this.password = password;
         this.type = type;
+        this.idSeniorDirector = idSeniorDirector;
+        this.idDirector = idDirector;
+        this.idDistributor = idDistributor;
+        this.idRepresentant = idRepresentant;
         this.authorities = List.of(new SimpleGrantedAuthority("ROLE_" + type));
     }
 

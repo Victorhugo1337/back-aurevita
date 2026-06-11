@@ -11,12 +11,19 @@ public class DistributorRequest {
     @NotBlank(message = "Nome é obrigatório")
     private String name;
 
-    private Long idUser;
+    @NotBlank(message = "Documento é obrigatório")
+    private String document;
+
     private Long idDirector;
     private Long idBranch;
-    private String cpf;
-    private String cnpj;
     private String phone;
-    private String email;
-    private String region;
+    private String address;
+    private String number;
+    private String district;
+    private String zipCode;
+    private String city;
+    private String state;
+    private String complement;
+    private String ie;
+    private Boolean automaticRepass;
 }

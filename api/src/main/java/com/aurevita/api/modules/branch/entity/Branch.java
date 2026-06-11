@@ -22,10 +22,17 @@ public class Branch extends BaseEntity {
     @Column(nullable = false)
     private String name;
 
-    private String address;
-    private String city;
+    @Column(nullable = false, length = 30)
+    private String code;
+
+    @Column(nullable = false, length = 2)
     private String state;
-    private String zipCode;
-    private String phone;
-    private String cnpj;
+
+    @Column(nullable = false, length = 120)
+    private String city;
+
+    private String region;
+
+    @Builder.Default
+    private Boolean active = true;
 }

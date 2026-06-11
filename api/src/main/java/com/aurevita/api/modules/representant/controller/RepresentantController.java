@@ -37,7 +37,7 @@ public class RepresentantController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','SENIOR')")
     public ApiResponse<RepresentantResponse> create(@Valid @RequestBody RepresentantRequest req) {
         return ApiResponse.ok(service.create(req));
     }

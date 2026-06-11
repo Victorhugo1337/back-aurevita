@@ -18,6 +18,8 @@ public interface ProductMapper {
     @Mapping(target = "active", constant = "true")
     @Mapping(target = "prices", ignore = true)
     @Mapping(target = "images", ignore = true)
+    @Mapping(target = "priceLevel", ignore = true)
+    @Mapping(target = "priceLevelLabel", ignore = true)
     ProductResponse toResponse(Product product);
 
     @Mapping(source = "title", target = "name")
@@ -29,6 +31,8 @@ public interface ProductMapper {
     @Mapping(target = "active", constant = "true")
     @Mapping(target = "prices", ignore = true)
     @Mapping(target = "images", ignore = true)
+    @Mapping(target = "priceLevel", ignore = true)
+    @Mapping(target = "priceLevelLabel", ignore = true)
     ProductResponse toResponseSimple(Product product);
 
     ProductPriceResponse toPriceResponse(ProductPrice price);

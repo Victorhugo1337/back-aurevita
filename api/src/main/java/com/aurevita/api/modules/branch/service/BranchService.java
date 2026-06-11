@@ -33,7 +33,11 @@ public class BranchService {
 
     @Transactional
     public BranchResponse create(BranchRequest request) {
-        return mapper.toResponse(repository.save(mapper.toEntity(request)));
+        Branch branch = mapper.toEntity(request);
+        if (branch.getActive() == null) {
+            branch.setActive(true);
+        }
+        return mapper.toResponse(repository.save(branch));
     }
 
     @Transactional

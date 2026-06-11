@@ -11,10 +11,15 @@ public class BranchRequest {
     @NotBlank(message = "Nome é obrigatório")
     private String name;
 
-    private String address;
-    private String city;
+    @NotBlank(message = "Código é obrigatório")
+    private String code;
+
+    @NotBlank(message = "Estado é obrigatório")
     private String state;
-    private String zipCode;
-    private String phone;
-    private String cnpj;
+
+    @NotBlank(message = "Cidade é obrigatória")
+    private String city;
+
+    private String region;
+    private Boolean active;
 }

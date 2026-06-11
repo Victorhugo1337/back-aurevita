@@ -13,5 +13,9 @@ public class LoginResponse {
     private String email;
     private String name;
     private String role;
+    private Long idSeniorDirector;
+    private Long idDirector;
+    private Long idDistributor;
+    private Long idRepresentant;
     private long expiresIn;
 }

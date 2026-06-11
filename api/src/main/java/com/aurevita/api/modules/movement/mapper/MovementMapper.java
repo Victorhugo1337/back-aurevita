@@ -19,5 +19,6 @@ public interface MovementMapper {
     @Mapping(target = "deletedAt", ignore = true)
     @Mapping(target = "deletedUser", ignore = true)
     @Mapping(target = "deleted", ignore = true)
+    @Mapping(target = "manual", constant = "true")
     Movement toEntity(MovementRequest request);
 }

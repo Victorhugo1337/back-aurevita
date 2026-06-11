@@ -10,4 +10,6 @@ import java.util.List;
 public interface RepresentantRepository extends JpaRepository<Representant, Long> {
 
     List<Representant> findByIdDistributor(Long idDistributor);
+
+    long countByIdDistributor(Long idDistributor);
 }

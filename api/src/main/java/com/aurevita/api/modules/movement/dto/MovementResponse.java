@@ -12,10 +12,14 @@ public class MovementResponse {
 
     private Long id;
     private Long idProduct;
-    private Long idOrder;
+    private String productName;
+    private Long idRepresentant;
+    private Long idDistributor;
     private String type;
     private BigDecimal quantity;
+    private BigDecimal price;
     private String group;
-    private String observation;
+    private String description;
+    private Boolean manual;
     private LocalDateTime createdAt;
 }

@@ -8,12 +8,8 @@ import lombok.Getter;
 public class InvoiceConfigResponse {
 
     private Long id;
-    private Long idBranch;
-    private String companyName;
-    private String cnpj;
-    private String address;
-    private String serie;
-    private Integer nextNumber;
-    private String environment;
-    private String settings;
+    private Integer volume;
+    private Integer netWeight;
+    private Integer grossWeight;
+    private Integer quantity;
 }
